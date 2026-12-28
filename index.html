@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Banana Convertor</title>
+<meta name="claude:search" content="A unit converter that expresses weights, lengths, areas, liquid volumes, everyday things, oceans, lakes, rivers, world landmarks, US states and towns, countries and historical US prices in standard bananas. Type something like horse, Eiffel Tower, Texas, 180 lb or $40 in 1975 and read the answer; switches weigh bananas with the peel on or off and lay them end to end or in soldier course. Liquids come out in banana smoothies. A compare option draws two answers as rows of bananas. A chart with a drop-down list shows tuition, houses, new cars, horses, flights, groceries, fruit, gold, silver, diamonds, oil, movie, baseball and theme park tickets, dolls and more in bananas since 1920. Styled as a solemn bureau of standards in yellow, black and white.">
+<meta name="description" content="Weights, lengths, areas, liquids, landmarks and a century of US prices, converted to standard bananas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<header class="band">
+  <div class="mast">
+    <h1>Banana Convertor <span aria-hidden="true">🍌</span></h1>
+    <fieldset class="peel views"><legend>What to show</legend>
+      <label><input type="radio" name="view" id="view-now" checked><span>Static conversion</span></label>
+      <label><input type="radio" name="view" id="view-time"><span>Prices over time</span></label>
+    </fieldset>
+  </div>
+  <div class="hero now">
+    <div>
+      <form id="form">
+        <label for="q">A thing, place, amount or price</label>
+        <div class="row"><input id="q" type="text" value="horse" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button>Convert</button></div>
+      </form>
+      <div class="chips" id="chips"></div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 440 300" role="img" aria-labelledby="spec">
+        <title id="spec">The standard banana, 19 centimetres long and 3.5 centimetres wide</title>
+        <defs><path id="u" d="M1 0L2 0C2.2 1.5 4.6 5 4.6 9.5C4.6 14 2.6 17.5 1 19L.4 18.4C1.2 16 1.2 13 1.1 9.5C1 6 .8 2.5 1 0Z" stroke="#171309" stroke-width=".45" stroke-linejoin="round" fill="#f2b705"/><clipPath id="c"><path id="b" d="M52 66C40 150 110 236 232 232C302 230 356 194 384 142C390 130 384 120 374 124C366 127 360 135 352 143C318 174 276 186 230 180C160 172 108 128 92 64C90 52 88 40 84 28L62 32C64 46 56 54 52 66Z"/></clipPath></defs>
+        <g id="fig-end">
+        <ellipse cx="226" cy="250" rx="150" ry="9" fill="#171309" opacity=".14"/>
+        <use href="#b" fill="#fff4b0"/>
+        <g clip-path="url(#c)">
+          <path d="M44 60C36 160 110 246 236 240C320 236 370 190 392 140L372 134C336 184 290 208 232 206C146 202 84 144 74 60Z" fill="#f2b705"/>
+          <path d="M44 90C50 170 120 244 236 240C320 236 370 190 392 140L386 132C348 200 296 222 234 221C146 218 74 160 60 80Z" fill="#c98a00"/>
+          <path d="M56 20H92V44H56Z" fill="#8a7a1e"/><circle cx="381" cy="131" r="12" fill="#4b3510"/>
+          <g fill="#7a5208"><ellipse cx="150" cy="190" rx="7" ry="3" transform="rotate(35 150 190)"/><ellipse cx="262" cy="207" rx="9" ry="3" transform="rotate(-8 262 207)"/><ellipse cx="108" cy="142" rx="5" ry="2.4" transform="rotate(58 108 142)"/></g>
+        </g>
+        <use href="#b" fill="none" stroke="#171309" stroke-width="3" stroke-linejoin="round"/>
+        <g stroke="#171309" stroke-width="1.5" fill="none"><path d="M48 104V286M386 156V286M48 274H386"/><path d="M58 269L48 274L58 279M376 269L386 274L376 279"/></g>
+        <rect x="172" y="262" width="92" height="24" fill="#ffd52e"/>
+        <text x="218" y="280" text-anchor="middle" font-size="18" fill="#171309">19 cm</text>
+        <text x="232" y="100" text-anchor="middle" font-size="19" fill="#171309" id="specw">184 g, peel on</text>
+        </g>
+        <g id="fig-side" style="display:none">
+          <g transform="translate(70 24) scale(10.5)"><use href="#u" x="0"/><use href="#u" x="3.5"/><use href="#u" x="7"/><use href="#u" x="10.5"/><use href="#u" x="14"/><use href="#u" x="17.5"/><use href="#u" x="21"/><use href="#u" x="24.5"/></g>
+          <path d="M77 232V252M113.8 232V252M150.5 232V252M187.2 232V252M224 232V252M260.8 232V252M297.5 232V252M334.2 232V252M371 232V252M77 242H371" stroke="#171309" stroke-width="1.5" fill="none"/>
+          <text x="224" y="278" text-anchor="middle" font-size="19" fill="#171309">3.5 cm each</text>
+        </g>
+      </svg>
+      <figcaption id="cap">The standard banana, as kept by the Bureau of Standard Bananas.</figcaption>
+    </figure>
+  </div>
+  <div class="tools time"><label class="pick" for="series">Price to chart <select id="series"></select></label>
+  <div class="chips" id="mode" role="group" aria-label="Unit"><button type="button" aria-pressed="true">Bananas</button><button type="button" aria-pressed="false">Dollars</button></div></div>
+  <div class="switches now">
+    <fieldset class="peel"><legend>Weights</legend>
+      <label><input type="radio" name="peel" id="peel-on" checked><span>Peel on</span></label>
+      <label><input type="radio" name="peel" id="peel-off"><span>Peel off</span></label>
+    </fieldset>
+    <fieldset class="peel"><legend>Lengths</legend>
+      <label><input type="radio" name="lay" id="lay-end" checked><span><svg viewBox="-.5 0 39 5.4" width="66" height="9" aria-hidden="true"><use href="#u" transform="translate(0 5) rotate(-90) translate(0 0)"/><use href="#u" transform="translate(19 5) rotate(-90)"/></svg>End to end</span></label>
+      <label><input type="radio" name="lay" id="lay-side"><span><svg viewBox="0 -.5 19.5 20" width="33" height="34" aria-hidden="true"><use href="#u"/><use href="#u" x="3.5"/><use href="#u" x="7"/><use href="#u" x="10.5"/><use href="#u" x="14"/></svg>Soldier course</span></label>
+    </fieldset>
+  </div>
+</header>
+
+<section class="band result now" aria-live="polite">
+  <div id="out">
+    <p class="ask" id="ask">A horse weighs</p>
+    <p class="big"><span id="num">2,720</span> <span id="unit">bananas</span> <span id="mark" aria-hidden="true">🍌</span></p>
+    <p id="also"></p>
+    <div class="chips" id="others"></div>
+    <div class="chips"><button type="button" id="later" hidden>See this price over time</button></div>
+    <details id="compare"><summary>Compare with something else</summary>
+      <form id="form2"><label for="q2">Anything the converter takes</label>
+        <div class="row"><input id="q2" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button>Compare</button></div></form>
+      <p id="vm"></p>
+      <div id="versus" hidden><h3 id="vs"></h3><div id="rows"></div><p class="key" id="key"></p></div>
+    </details>
+    <details id="how"><summary>How we know</summary><p id="why"></p></details>
+  </div>
+  <div id="miss" hidden><h2 id="mh"></h2><p id="mp"></p><div class="chips" id="near"></div></div>
+</section>
+
+<section class="band time" id="charts">
+  <h2 id="ct">A year of tuition, in bananas</h2>
+  <div id="plot" tabindex="0" role="group" aria-label="Chart. Use the left and right arrow keys to read each year."><svg id="svg"></svg><div id="tip" hidden></div></div>
+  <div class="ripe" id="ripe"></div>
+  <div class="foot"><p class="sub" id="cs"></p><div class="chips"><button type="button" id="png">Download PNG</button></div></div>
+  <p class="note" id="cn"></p>
+  <details><summary>Every year as a table</summary><div class="scroll tbl"><table><thead><tr><th>Year</th><th>Price</th><th>One banana</th><th>Bananas</th></tr></thead><tbody id="tb"></tbody></table></div></details>
+</section>
+
+<section class="band std">
+  <h2>The standard, and where it bends</h2>
+  <div class="cols">
+    <div><h3>Weight</h3><p>One medium banana is 118 g peeled. The peel is 36% of the whole, so with it on the banana weighs 184 g. <a href="https://tools.myfooddata.com/nutrition-facts/173944/wt5">Banana weight</a>, <a href="https://assets.refed.org/files/downloads/refed-u-s-grocery-retail-food-inedible-parts-factors.pdf">peel share</a>.</p></div>
+    <div><h3>Length</h3><p>A banana is 19 cm long, the middle of the medium range of 7 to 7⅞ inches, and 3.5 cm wide, within the 34 to 39 mm <a href="https://managementjournal.usamv.ro/pdf/vol.24_4/Art32.pdf">measured on dessert bananas</a>. End to end counts lengths. Soldier course is the bricklayer’s term for bricks stood upright side by side, so it counts widths and takes about 5.4 times as many bananas.</p></div>
+    <div><h3>Area</h3><p>One whole peel, opened flat, covers about 175 cm². That is the middle of a <a href="https://bananatower.com/banana/surface-area">published estimate</a> of 150 to 200 cm² for a banana this size. An acre takes about 231,000 peels.</p></div>
+    <div><h3>Liquid</h3><p>One banana smoothie is one peeled 118 g banana, blended with nothing added. A cup of mashed banana weighs <a href="https://www.recipal.com/ingredients/2252-nutrition-facts-calories-protein-carbs-fat-bananas-raw">225 g</a>, so a smoothie is 124 ml, about half a cup. A gallon is 30.5 of them. Oceans come from <a href="https://www.ncei.noaa.gov/sites/default/files/2023-01/World%20Ocean%20Volumes.pdf">NOAA</a>, most big lakes from <a href="https://en.wikipedia.org/wiki/List_of_lakes_by_volume">Wikipedia</a>. Some smaller lakes come from <a href="https://www.lakelubbers.com/">LakeLubbers</a>. Rivers are counted by the second, from <a href="https://geowiki.ucsd.edu/sio15/topics/topic13.html">UC San Diego</a> and <a href="https://en.wikipedia.org/wiki/List_of_rivers_of_the_United_States_by_discharge">Wikipedia</a>.</p></div>
+    <div><h3>Money</h3><p>Any price is divided by the price of one whole banana that same year. Shops charge for the peel, so the peel switch changes weights only.</p></div>
+    <div><h3>Banana prices</h3><p>US average prices from <a href="https://fred.stlouisfed.org/data/APU0000711211">1980</a>, and for 1965 and 1969 to 1977 from the <a href="https://www2.census.gov/library/publications/1978/compendia/statab/99ed/1978-06.pdf">Census Bureau</a>. A <a href="https://www.in2013dollars.com/Bananas/price-inflation/1950">price index</a> fills the other years back to 1939 and is good to about 10%. Before 1939 they are estimated from <a href="https://fred.stlouisfed.org/data/M04037US35620M263NNBR">New York prices</a>.</p></div>
+    <div><h3>Things and places</h3><p>Every weight and size has a published source, linked under “How we know”. Most are Wikipedia articles; the rest are makers, official sites and the USDA. Figures are rounded, and a kind of thing is stood in for by one breed or model, such as a Holstein for a cow. Your horse may vary. US towns and states use land area from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">US Census Bureau</a>. Countries use <a href="https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area">total area</a>.</p></div>
+  </div>
+</section>
+
+<script src="data/bananas.js"></script>
+<script src="data/prices.js"></script>
+<script src="data/things.js"></script>
+<script src="data/landmarks.js"></script>
+<script src="data/places.js"></script>
+<script src="data/waters.js"></script>
+<script src="data/cites.js"></script>
+<script src="app.js"></script>
+</body></html>

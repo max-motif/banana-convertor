@@ -1,0 +1,53 @@
+:root{color-scheme:light dark;--y:#ffd52e;--k:#171309;--bg:light-dark(#fffdf4,#17140c);--ink:light-dark(#171309,#f6efd8);--dim:light-dark(#625a43,#b9ae8d);--rule:light-dark(#d8d0b6,#3d3624);--fill:light-dark(#ffd52e,#8a6f00);--card:light-dark(#fff,#221d12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.ask,.org,figcaption{font-family:"Old Standard TT",Georgia,serif}
+h1{font-size:clamp(30px,8.2vw,54px);line-height:1.05;margin:0 0 10px;white-space:nowrap}@media(min-width:641px){h1{font-size:min(54px,6.2vw)}}h1 span{font-size:.7em}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 8px;max-width:24em;text-wrap:balance}
+h3{font-size:20px;margin:0 0 4px}p{margin:0}
+a{color:inherit;text-underline-offset:3px}[hidden]{display:none!important}
+.band{padding:clamp(20px,3vw,44px) max(5vw,16px,calc((100vw - 1180px)/2))}
+header{background:var(--y);color:var(--k);border-bottom:3px double var(--k);}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(170px,20vw,215px));gap:clamp(16px,4vw,64px);align-items:center}
+figure{margin:0}figure svg{display:block;width:100%;font-family:"Old Standard TT",Georgia,serif}figcaption{font-style:italic;text-align:center;font-size:14px;line-height:1.3}
+form label{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex}
+#q,#q2{flex:1;font:24px "Old Standard TT",Georgia,serif;padding:10px 14px;height:52px;border:2px solid var(--k);background:#fff;color:var(--k);border-radius:0;width:100%}
+.row button{font:600 16px "Libre Franklin",sans-serif;padding:0 22px;background:var(--k);color:var(--y);border:2px solid var(--k);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{font:15px "Libre Franklin",sans-serif;min-height:44px;padding:6px 14px;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:is(button,input,select,summary,a,#plot):focus-visible,.peel input:focus-visible+span{outline:3px solid #1b62d1;outline-offset:2px}
+header .chips{margin-top:8px;gap:6px}header .chips button{min-height:36px;padding:3px 12px;font-size:14px}.switches{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px}.peel{border:0;padding:0;margin:0;display:flex;align-items:center;flex-wrap:wrap}
+.peel legend{float:left;font-weight:600;margin-right:12px;padding:0}
+.peel label{position:relative;cursor:pointer}.peel input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.peel span{display:flex;gap:9px;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--k)}
+.peel label+label span{border-left:0}.peel input:checked+span{background:var(--k);color:var(--y);font-weight:600}
+.result{border-bottom:1px solid var(--rule);background:var(--card)}
+.ask{font-size:clamp(20px,2.6vw,28px)}
+.big{font-weight:700;font-size:clamp(42px,9vw,84px);line-height:1.02;letter-spacing:-.02em;overflow-wrap:anywhere}
+.big #unit{font-size:.42em;letter-spacing:0}.big span:last-child{font-size:.42em}
+#also{margin-top:6px;max-width:65ch}
+.pile{display:flex;flex-wrap:wrap;gap:2px 4px;font-size:22px;line-height:1.2;margin-top:2px}
+.pile i{font-style:normal;overflow:hidden;white-space:nowrap}.key,.note,.sub{color:var(--dim);font-size:15px}.sub{font-size:16px}
+#form2{max-width:560px}#form2 .row button{background:var(--ink);color:var(--bg);border-color:var(--ink)}#q2{height:48px;font-size:20px;border-color:var(--ink);background:var(--bg);color:var(--ink)}#versus,#vm:not(:empty){margin-top:14px}#rows{display:grid;gap:12px;margin:8px 0}
+details{margin-top:6px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";width:1.2em}details[open] summary::before{content:"\2212"}
+#others{align-items:center;font-size:15px;color:var(--dim)}#others:empty{display:none}#others button{min-height:36px;padding:3px 12px;font-size:14px;color:var(--ink)}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-weight:600;margin-top:12px}.pick select{font:16px "Libre Franklin",sans-serif;height:44px;padding:0 10px;border:2px solid var(--ink);border-radius:0;background:var(--card);color:var(--ink);max-width:100%}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-top:4px}
+body:not(.time) .time,.time .now{display:none}.views{margin-bottom:12px}.views legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header .pick,header #mode{margin-top:4px}header .pick select{border-color:var(--k);background:#fff;color:var(--k);color-scheme:light}header #mode button{min-height:44px;font-size:15px}header #mode button[aria-pressed=true]{background:var(--k);color:var(--y);border-color:var(--k)}
+.chips:not(:has(:not([hidden]))){display:none}
+#plot{position:relative;touch-action:pan-y}#svg{display:block;width:100%;height:clamp(230px,calc(100svh - 255px),480px);font:14px "Libre Franklin",sans-serif}
+#tip{position:absolute;top:6px;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;font-size:14px;line-height:1.4;white-space:nowrap}#tip b{display:block;font-size:17px}
+.ripe{display:flex;font-size:13px;line-height:1.3;gap:2px}.ripe div::before{content:"";display:block;height:8px;background:var(--c);margin-bottom:5px}
+.note{margin-top:12px;max-width:75ch}
+.scroll{overflow:auto}.tbl{max-height:380px}table{border-collapse:collapse;width:100%;max-width:640px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}thead th{position:sticky;top:0;background:var(--bg)}
+.std{border-top:3px double var(--rule)}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;margin-top:20px}
+/* Title and view toggle share one row that is the same in both views; small chart headline, plot sized so its foot stays in the window */
+.mast{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-bottom:8px}.mast h1{font-size:clamp(28px,3.4vw,36px);margin:0}.mast .views{margin:0}.mast .views span{font-weight:600}
+header{padding-block:12px!important}.tools{margin:0}header :is(.pick,#mode){margin:0!important}
+#charts{padding-top:14px}#ct{font-size:clamp(19px,2.2vw,26px);max-width:none;margin-bottom:6px}#cs{margin-top:12px}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}figure{display:none}.peel{flex-wrap:nowrap}.peel legend{font-size:14px;margin-right:8px}.peel span{padding:0 9px;font-size:14px;gap:6px;line-height:1.15}.peel svg[width="66"]{width:44px;height:6px}table{font-size:14px}th,td{padding:6px 4px}.row button{padding:0 14px}.pick{font-size:0;gap:0}.pick select{max-width:190px;padding:0 6px}#mode{gap:6px}header #mode button{padding:3px 9px;font-size:14px}.tools{flex-wrap:nowrap;gap:8px}#mode{flex-wrap:nowrap}#svg{height:clamp(220px,calc(100svh - 300px),400px)}}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;margin-top:12px}.foot #cs{margin:0}.foot .chips{margin:0}.foot button{min-height:36px;padding:3px 14px;font-size:14px}
